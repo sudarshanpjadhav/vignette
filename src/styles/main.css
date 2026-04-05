@@ -1,0 +1,50 @@
+/**
+ * main.css - Vignette App Styles
+ * 
+ * This file contains the base styles for the Vignette application,
+ * following the Noxen CSS design system. It includes Tailwind CSS
+ * utility classes and custom styles for the app.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Styles */
+body {
+  @apply font-sans text-gray-700 bg-gray-100;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-bold text-gray-800;
+}
+
+a {
+  @apply text-brand-500 hover:text-brand-600;
+}
+
+button, .btn {
+  @apply inline-flex items-center px-4 py-2 font-medium rounded-md text-white bg-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500;
+}
+
+input, textarea, select {
+  @apply border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500;
+}
+
+/* Custom Styles */
+.hero-section {
+  @apply py-20 bg-gradient-to-r from-brand-400 to-brand-500 text-white;
+}
+
+.feature-card {
+  @apply bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300;
+}
+
+.loading-spinner {
+  @apply animate-spin h-5 w-5 mr-3 border-4 border-brand-500 border-t-transparent rounded-full;
+}
+
+/* Utility Classes */
+.text-brand { @apply text-brand-500; }
+.bg-brand { @apply bg-brand-500; }
+.hover-brand { @apply hover:text-brand-600; }
