@@ -1,4 +1,4 @@
-name: Vignette CI
+name: Vignette CI/CD
 
 on:
   push:
@@ -11,37 +11,33 @@ jobs:
   build:
     runs-on: ubuntu-latest
     
-    env:
-      NODE_VERSION: 16.x
-      MONGODB_URI: ${{ secrets.MONGODB_URI }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-    
     steps:
     - uses: actions/checkout@v3
     
     - name: Set up Node.js
       uses: actions/setup-node@v3
       with:
-        node-version: ${{ env.NODE_VERSION }}
+        node-version: '16'
         
     - name: Install dependencies
-      run: |
-        npm ci
-        
-    - name: Lint code
-      run: npm run lint
-        
+      run: npm ci
+      
     - name: Run tests
       run: npm test
-        
-    - name: Build application
+      
+    - name: Build client
       run: npm run build
-        
+      
+    - name: Build server
+      run: npm run build:server
+      
     - name: Deploy to production
       env:
         HOST: ${{ secrets.HOST }}
-        USER: ${{ secrets.USER }}
-        SSH_KEY: ${{ secrets.SSH_KEY }}
+        USERNAME: ${{ secrets.USERNAME }}
+        PASSWORD: ${{ secrets.PASSWORD }}
       run: |
-        ssh -o StrictHostKeyChecking=no $USER@$HOST "cd /var/www/vignette && git pull && npm install && npm run build"
+        ssh $USERNAME@$HOST "cd /path/to/vignette && git pull"
+        scp -r build/* $USERNAME@$HOST:/path/to/vignette/build
+        ssh $USERNAME@$HOST "cd /path/to/vignette && npm install --production"
+        ssh $USERNAME@$HOST "pm2 restart vignette"

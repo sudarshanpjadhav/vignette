@@ -3,14 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vignette - AI-Powered Visual Content Creation</title>
+  <title>Vignette</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/noxen-css/dist/noxen.min.css">
   <style>
-    /* Add any custom Noxen CSS overrides here */
+    /* Add any custom Noxen CSS styles here */
   </style>
 </head>
 <body>
   <div id="root"></div>
-  <script src="dist/bundle.js"></script>
+  <script src="https://unpkg.com/react@17/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    // React app entry point
+    const App = () => {
+      return (
+        <div className="noxen-container">
+          <header className="noxen-header">
+            <h1 className="noxen-heading-1">Vignette</h1>
+            <nav className="noxen-nav">
+              <a href="#" className="noxen-link">Home</a>
+              <a href="#" className="noxen-link">Features</a>
+              <a href="#" className="noxen-link">Pricing</a>
+              <a href="#" className="noxen-link">Contact</a>
+            </nav>
+          </header>
+          <main className="noxen-content">
+            <section className="noxen-section">
+              <h2 className="noxen-heading-2">Elevate Your Visual Brand</h2>
+              <p className="noxen-paragraph">
+                Vignette empowers small businesses and creators to effortlessly apply custom visual 'vignettes' to their online content, ensuring a cohesive, premium brand experience.
+              </p>
+              <button className="noxen-button noxen-button--primary">Get Started</button>
+            </section>
+            {/* Add more sections as needed */}
+          </main>
+          <footer className="noxen-footer">
+            <p className="noxen-paragraph">&copy; 2023 Vignette. All rights reserved.</p>
+          </footer>
+        </div>
+      );
+    };
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
 </body>
 </html>

@@ -1,50 +1,117 @@
 /**
- * main.css - Vignette App Styles
+ * main.css
  * 
  * This file contains the base styles for the Vignette application,
- * following the Noxen CSS design system. It includes Tailwind CSS
- * utility classes and custom styles for the app.
+ * following the Noxen CSS design system. It imports the necessary
+ * Tailwind CSS utility classes and defines custom styles for the
+ * application.
  */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Base Styles */
+:root {
+  --color-primary: #5c4d42;
+  --color-secondary: #8c7b6f;
+  --color-accent: #d4b38c;
+  --color-background: #f5f3f0;
+  --color-text: #333;
+  --color-error: #c0392b;
+}
+
 body {
-  @apply font-sans text-gray-700 bg-gray-100;
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  @apply font-bold text-gray-800;
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
 a {
-  @apply text-brand-500 hover:text-brand-600;
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: darken(var(--color-accent), 10%);
+  }
 }
 
-button, .btn {
-  @apply inline-flex items-center px-4 py-2 font-medium rounded-md text-white bg-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500;
+button,
+.btn {
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: darken(var(--color-accent), 10%);
+  }
+
+  &.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+
+    &:hover {
+      background-color: darken(var(--color-primary), 10%);
+    }
+  }
+
+  &.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+
+    &:hover {
+      background-color: darken(var(--color-secondary), 10%);
+    }
+  }
 }
 
-input, textarea, select {
-  @apply border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500;
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  border: 1px solid var(--color-secondary);
+  border-radius: 0.25rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: border-color 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  &.is-invalid {
+    border-color: var(--color-error);
+  }
 }
 
-/* Custom Styles */
-.hero-section {
-  @apply py-20 bg-gradient-to-r from-brand-400 to-brand-500 text-white;
-}
+.alert {
+  padding: 1rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
 
-.feature-card {
-  @apply bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow duration-300;
-}
+  &.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+  }
 
-.loading-spinner {
-  @apply animate-spin h-5 w-5 mr-3 border-4 border-brand-500 border-t-transparent rounded-full;
+  &.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
 }
-
-/* Utility Classes */
-.text-brand { @apply text-brand-500; }
-.bg-brand { @apply bg-brand-500; }
-.hover-brand { @apply hover:text-brand-600; }

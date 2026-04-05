@@ -1,120 +1,105 @@
 /**
- * @file Main application logic for Vignette
- * @author Expert Full-Stack Developer
+ * Vignette - Main Application Logic
+ *
+ * This module contains the core functionality of the Vignette application,
+ * including vignette creation, image/video/document processing, and Noxen CSS integration.
+ *
+ * @module app
  */
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { useForm } from 'react-hook-form';
-import { v4 as uuidv4 } from 'uuid';
-import { Noxen } from './components/Noxen';
+import { useEnvironment } from './hooks/useEnvironment';
+import { applyVignette } from './utils/vignette';
+import { validateInput } from './utils/validation';
+import { Navbar, VignetteEditor, ContentPreview } from './components';
 
 /**
- * Main Vignette application component
- * @returns {JSX.Element} Vignette app
+ * Main Vignette application component.
+ *
+ * @returns {JSX.Element} The Vignette application UI.
  */
-const VignetteApp = () => {
-  const { register, handleSubmit, formState: { errors } } = useForm();
-  const [brandColors, setBrandColors] = useState([]);
-  const [templates, setTemplates] = useState([]);
-  const [selectedTemplate, setSelectedTemplate] = useState(null);
-  const [generatedImage, setGeneratedImage] = useState(null);
+const App = () => {
+  const { apiUrl } = useEnvironment();
+  const [vignettes, setVignettes] = useState([]);
+  const [selectedVignette, setSelectedVignette] = useState(null);
+  const [content, setContent] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
+  /**
+   * Fetches available vignettes from the API.
+   */
   useEffect(() => {
-    // Fetch brand colors and templates from API
-    const fetchBrandData = async () => {
+    const fetchVignettes = async () => {
       try {
-        const colorsResponse = await axios.get('/api/brand-colors');
-        setBrandColors(colorsResponse.data);
-
-        const templatesResponse = await axios.get('/api/templates');
-        setTemplates(templatesResponse.data);
-      } catch (error) {
-        console.error('Error fetching brand data:', error);
+        setIsLoading(true);
+        const response = await axios.get(`${apiUrl}/vignettes`);
+        setVignettes(response.data);
+      } catch (err) {
+        setError('Failed to fetch vignettes. Please try again later.');
+      } finally {
+        setIsLoading(false);
       }
     };
 
-    fetchBrandData();
-  }, []);
+    fetchVignettes();
+  }, [apiUrl]);
 
-  const onSubmit = async (data) => {
+  /**
+   * Handles the selection of a vignette.
+   *
+   * @param {object} vignette - The selected vignette.
+   */
+  const handleVignetteSelect = (vignette) => {
+    setSelectedVignette(vignette);
+  };
+
+  /**
+   * Handles the upload and processing of content (image, video, or document).
+   *
+   * @param {File} file - The uploaded content file.
+   */
+  const handleContentUpload = async (file) => {
+    if (!validateInput(file)) {
+      setError('Invalid file type. Please upload an image, video, or document.');
+      return;
+    }
+
     try {
-      const requestData = {
-        ...data,
-        templateId: selectedTemplate.id,
-        brandColors: brandColors,
-      };
-
-      const response = await axios.post('/api/generate-image', requestData);
-      setGeneratedImage(response.data.imageUrl);
-    } catch (error) {
-      console.error('Error generating image:', error);
+      setIsLoading(true);
+      const processedContent = await applyVignette(file, selectedVignette);
+      setContent(processedContent);
+    } catch (err) {
+      setError('Failed to process the content. Please try again later.');
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
-    <div className="bg-noxen-beige min-h-screen flex flex-col items-center justify-center">
-      <h1 className="text-noxen-brown text-4xl font-bold mb-8">Vignette</h1>
-
-      {!generatedImage ? (
-        <form onSubmit={handleSubmit(onSubmit)} className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
-          <div className="mb-4">
-            <label htmlFor="text" className="block text-noxen-brown font-bold mb-2">
-              Text
-            </label>
-            <input
-              type="text"
-              id="text"
-              {...register('text', { required: true })}
-              className={`border-2 border-noxen-brown rounded-lg py-2 px-4 w-full ${
-                errors.text ? 'border-red-500' : ''
-              }`}
-            />
-            {errors.text && <p className="text-red-500 mt-2">Text is required.</p>}
+    <div className="bg-noxen-beige text-noxen-brown min-h-screen">
+      <Navbar />
+      <div className="container mx-auto py-8">
+        <h1 className="text-4xl font-bold mb-8">Vignette</h1>
+        {error && (
+          <div className="bg-noxen-red text-white p-4 mb-8 rounded">
+            {error}
           </div>
-
-          <div className="mb-4">
-            <label htmlFor="template" className="block text-noxen-brown font-bold mb-2">
-              Template
-            </label>
-            <select
-              id="template"
-              {...register('template', { required: true })}
-              className={`border-2 border-noxen-brown rounded-lg py-2 px-4 w-full ${
-                errors.template ? 'border-red-500' : ''
-              }`}
-              onChange={(e) => setSelectedTemplate(templates.find((t) => t.id === e.target.value))}
-            >
-              <option value="">Select a template</option>
-              {templates.map((template) => (
-                <option key={template.id} value={template.id}>
-                  {template.name}
-                </option>
-              ))}
-            </select>
-            {errors.template && <p className="text-red-500 mt-2">Template is required.</p>}
-          </div>
-
-          <button
-            type="submit"
-            className="bg-noxen-brown text-noxen-beige font-bold py-2 px-4 rounded-lg hover:bg-noxen-brown-dark transition-colors duration-300"
-          >
-            Generate Image
-          </button>
-        </form>
-      ) : (
-        <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
-          <img src={generatedImage} alt="Generated" className="w-full" />
-          <button
-            onClick={() => setGeneratedImage(null)}
-            className="bg-noxen-brown text-noxen-beige font-bold py-2 px-4 rounded-lg hover:bg-noxen-brown-dark transition-colors duration-300 mt-4"
-          >
-            Generate Another
-          </button>
+        )}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <VignetteEditor
+            vignettes={vignettes}
+            selectedVignette={selectedVignette}
+            onVignetteSelect={handleVignetteSelect}
+            onContentUpload={handleContentUpload}
+            isLoading={isLoading}
+          />
+          <ContentPreview content={content} />
         </div>
-      )}
+      </div>
     </div>
   );
 };
 
-export default VignetteApp;
+export default App;

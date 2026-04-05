@@ -10,7 +10,7 @@ COPY package*.json ./
 # Install dependencies
 RUN npm ci
 
-# Copy the rest of the application code
+# Copy the source code
 COPY . .
 
 # Build the React app
@@ -25,15 +25,15 @@ WORKDIR /app
 # Copy the built React app from the build stage
 COPY --from=build /app/build ./build
 
-# Install only production dependencies
-RUN npm ci --only=production
+# Install production dependencies
+RUN npm install --only=production
+
+# Expose the port the app will run on
+EXPOSE 3000
 
 # Set the environment variables
 ENV NODE_ENV=production
 ENV PORT=3000
 
-# Expose the port
-EXPOSE $PORT
-
-# Start the Node.js server
+# Start the app
 CMD ["npm", "start"]

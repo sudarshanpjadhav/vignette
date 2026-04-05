@@ -1,130 +1,89 @@
 # Vignette
 
-Vignette is a minimalist, AI-powered content creation platform that automatically generates beautiful, on-brand visuals for social media, ads, and marketing in seconds.
+Vignette is a minimalist design tool that empowers small businesses and creators to effortlessly apply custom visual 'vignettes' to their online content, ensuring a cohesive, premium brand experience.
 
 ## Table of Contents
-- [Introduction](#introduction)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
+- [Installation](#installation)
 - [Usage](#usage)
-  - [Creating a New Design](#creating-a-new-design)
-  - [Customizing Designs](#customizing-designs)
-  - [Publishing to Social Media](#publishing-to-social-media)
+- [Configuration](#configuration)
 - [Contributing](#contributing)
 - [License](#license)
 
-## Introduction
-
-Vignette is designed for small business owners, solopreneurs, and creators who need to produce high-quality visual content quickly and affordably. With its AI-powered template generation and seamless integration with social media platforms, Vignette makes it easy to create stunning, on-brand visuals in just a few clicks.
-
 ## Features
-
-- **AI-powered visual template generation**: Vignette uses advanced AI and machine learning algorithms to automatically generate beautiful, on-brand visual templates based on your brand guidelines.
-- **Seamless social media integration**: Publish your designs directly to your social media platforms with just one click.
-- **Customizable typography, color palettes, and layouts**: Easily customize the look and feel of your designs to match your brand's unique style.
-- **Stock image and icon library with auto-attribution**: Access a vast library of high-quality stock images and icons, with automatic attribution to the original sources.
-- **Analytics and performance tracking**: Monitor the performance of your published content and gain insights to improve your marketing strategy.
+- Drag-and-drop vignette creation with pre-built templates
+- One-click application of vignettes to images, videos, and documents
+- Noxen CSS integration for seamless website branding
+- Collaboration and team management features
 
 ## Tech Stack
-
-Vignette is built using the following technologies:
-
 - **Frontend**: React
 - **Backend**: Node.js
 - **Database**: MongoDB
 - **CSS Framework**: Noxen CSS
-- **AI/ML Services**: AWS AI/ML services
 
-## Getting Started
+## Installation
 
 ### Prerequisites
+- [Node.js](https://nodejs.org/) (version 14 or higher)
+- [MongoDB](https://www.mongodb.com/) (version 4.4 or higher)
 
-To run Vignette, you'll need to have the following installed on your system:
-
-- Node.js (version 14 or higher)
-- npm (version 6 or higher)
-- MongoDB (version 4 or higher)
-
-### Installation
-
-1. Clone the Vignette repository:
-
-```
-git clone https://github.com/your-username/vignette.git
-```
-
+### Steps
+1. Clone the repository:
+   ```
+   git clone https://github.com/your-username/vignette.git
+   ```
 2. Navigate to the project directory:
-
-```
-cd vignette
-```
-
-3. Install the required dependencies:
-
-```
-npm install
-```
-
+   ```
+   cd vignette
+   ```
+3. Install the dependencies:
+   ```
+   npm install
+   ```
 4. Set up the environment variables:
-
-```
-cp .env.example .env
-```
-
-Then, open the `.env` file and update the values with your own configuration.
-
+   - Create a `.env` file in the root directory.
+   - Add the necessary environment variables (see [Configuration](#configuration) section).
 5. Start the development server:
-
-```
-npm start
-```
-
-The application should now be running at `http://localhost:3000`.
+   ```
+   npm start
+   ```
+6. Open your web browser and visit `http://localhost:3000` to access the Vignette application.
 
 ## Usage
 
-### Creating a New Design
+1. **Create a Vignette**: Use the drag-and-drop interface to create a custom vignette from pre-built templates or your own designs.
+2. **Apply a Vignette**: Select an image, video, or document, and click the "Apply Vignette" button to instantly transform your content with the chosen vignette.
+3. **Manage Branding**: Integrate the Noxen CSS design system to ensure a cohesive visual brand across your online presence.
+4. **Collaborate with Team**: Invite team members, assign roles, and manage access to shared vignettes and projects.
 
-1. Log in to your Vignette account.
-2. Click the "Create New Design" button.
-3. Select your desired template or let Vignette's AI generate a new one for you.
-4. Customize the design by adjusting the typography, color palette, and layout.
-5. Add your content (text, images, and icons) to the design.
-6. Preview the design and make any necessary adjustments.
-7. Click the "Publish" button to share your design on your social media platforms.
+## Configuration
 
-### Customizing Designs
+The following environment variables are required for the Vignette application:
 
-1. Log in to your Vignette account.
-2. Navigate to the "My Designs" section.
-3. Select the design you want to customize.
-4. Make your desired changes to the typography, color palette, layout, and content.
-5. Preview the updated design and make any final adjustments.
-6. Click the "Update" button to save your changes.
+- `MONGODB_URI`: The connection string for your MongoDB database.
+- `JWT_SECRET`: A secret key used for JSON Web Token (JWT) authentication.
+- `NOXEN_API_KEY`: Your API key for the Noxen CSS design system.
 
-### Publishing to Social Media
+Create a `.env` file in the root directory and add the necessary variables:
 
-1. Log in to your Vignette account.
-2. Navigate to the "My Designs" section.
-3. Select the design you want to publish.
-4. Click the "Publish" button.
-5. Choose the social media platforms you want to publish to.
-6. Review the post details and make any necessary changes.
-7. Click the "Publish" button to share your design on your selected platforms.
+```
+MONGODB_URI=mongodb://username:password@host:port/database
+JWT_SECRET=your_secret_key
+NOXEN_API_KEY=your_noxen_api_key
+```
 
 ## Contributing
 
-We welcome contributions from the community! If you'd like to contribute to Vignette, please follow these steps:
+We welcome contributions from the community! If you'd like to contribute to the Vignette project, please follow these steps:
 
 1. Fork the repository.
 2. Create a new branch for your feature or bug fix.
-3. Make your changes and commit them with descriptive commit messages.
-4. Push your changes to your forked repository.
-5. Submit a pull request to the main repository.
+3. Make your changes and ensure that the code follows the project's coding standards.
+4. Write tests for your changes.
+5. Submit a pull request with a detailed description of your changes.
 
 ## License
 
-Vignette is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE).

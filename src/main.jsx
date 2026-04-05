@@ -5,10 +5,16 @@ import './index.css';
 
 /**
  * Renders the main Vignette application.
+ *
+ * @returns {void}
  */
-ReactDOM.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-  document.getElementById('root')
-);
+const main = () => {
+  ReactDOM.render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+    document.getElementById('root')
+  );
+};
+
+main();
